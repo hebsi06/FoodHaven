@@ -1,4 +1,3 @@
-
 import sqlite3
 import os
 from pathlib import Path
@@ -22,7 +21,6 @@ app = Flask(__name__)
 app.secret_key = "foodhaven-secret-key"
 
 DATABASE = Path(__file__).parent / "foodhaven.db"
-
 UPLOAD_FOLDER = Path(__file__).parent / "static" / "uploads"
 UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
 
@@ -37,8 +35,6 @@ def get_db_connection():
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
-
-# CREATE DONATIONS TABLE
 
 # DATABASE INITIALIZATION
 
@@ -84,63 +80,10 @@ def init_db():
             )
         """)
 
-        # SAVE DATABASE CHANGES
         conn.commit()
 
     finally:
-        # CLOSE CONNECTION AFTER DATABASE OPERATIONS
         conn.close()
-
-
-# DATABASE INITIALIZATION
-
-def init_db():
-    conn = get_db_connection()
-
-    # CREATE USERS TABLE FIRST
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_type TEXT NOT NULL,
-            full_name TEXT NOT NULL,
-            organisation_name TEXT,
-            organisation_type TEXT,
-            email TEXT NOT NULL UNIQUE,
-            phone TEXT NOT NULL,
-            address TEXT NOT NULL,
-            password_hash TEXT NOT NULL,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-    """)
-
-    # CREATE DONATIONS TABLE
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS donations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            donor_id INTEGER NOT NULL,
-            receiver_id INTEGER,
-            food_name TEXT NOT NULL,
-            quantity TEXT NOT NULL,
-            category TEXT NOT NULL,
-            servings INTEGER NOT NULL,
-            preparation_datetime TEXT NOT NULL,
-            pickup_deadline TEXT NOT NULL,
-            pickup_address TEXT NOT NULL,
-            image_filename TEXT,
-            status TEXT NOT NULL DEFAULT 'Available',
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-            FOREIGN KEY (donor_id) REFERENCES users(id),
-            FOREIGN KEY (receiver_id) REFERENCES users(id)
-        )
-    """)
-
-    conn.commit()
-    conn.close()
-
-
-    conn.commit()
-    conn.close()
 
 
 # LOGIN PROTECTION
