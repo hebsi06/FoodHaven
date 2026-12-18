@@ -40,9 +40,29 @@ def get_db_connection():
 
 # CREATE DONATIONS TABLE
 
+
+# DATABASE INITIALIZATION
+
 def init_db():
     conn = get_db_connection()
 
+    # CREATE USERS TABLE FIRST
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_type TEXT NOT NULL,
+            full_name TEXT NOT NULL,
+            organisation_name TEXT,
+            organisation_type TEXT,
+            email TEXT NOT NULL UNIQUE,
+            phone TEXT NOT NULL,
+            address TEXT NOT NULL,
+            password_hash TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    # CREATE DONATIONS TABLE
     conn.execute("""
         CREATE TABLE IF NOT EXISTS donations (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -63,6 +83,10 @@ def init_db():
             FOREIGN KEY (receiver_id) REFERENCES users(id)
         )
     """)
+
+    conn.commit()
+    conn.close()
+
 
     conn.commit()
     conn.close()
