@@ -1,0 +1,149 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Donation | FoodHaven{% endblock %}
+
+{% block content %}
+
+<section class="registration-section">
+
+    <div class="registration-container donation-form-container">
+
+        <div class="registration-heading">
+            <span class="section-label">SHARE SURPLUS FOOD</span>
+            <h2>Add Food Donation</h2>
+            <p>Provide the details of the food you want to donate.</p>
+        </div>
+
+        <div class="registration-card">
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label class="form-label">Food Name *</label>
+
+                    <input type="text"
+                           name="food_name"
+                           class="form-control"
+                           placeholder="Example: Vegetable Rice"
+                           required>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Food Quantity *</label>
+
+                        <input type="text"
+                               name="quantity"
+                               class="form-control"
+                               placeholder="Example: 5 kg"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Food Category *</label>
+
+                        <select name="category" class="form-select" required>
+
+                            <option value="">Select Category</option>
+                            <option>Cooked Meals</option>
+                            <option>Rice & Grains</option>
+                            <option>Fruits</option>
+                            <option>Vegetables</option>
+                            <option>Bakery</option>
+                            <option>Packaged Food</option>
+                            <option>Other</option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Number of People It Can Serve *
+                    </label>
+
+                    <input type="number"
+                           name="servings"
+                           class="form-control"
+                           min="1"
+                           placeholder="Example: 20"
+                           required>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Preparation Date and Time *
+                        </label>
+
+                        <input type="datetime-local"
+                               name="preparation_datetime"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            Expiry / Pickup Deadline *
+                        </label>
+
+                        <input type="datetime-local"
+                               name="pickup_deadline"
+                               class="form-control"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Pickup Address *</label>
+
+                    <textarea name="pickup_address"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Enter complete pickup address"
+                              required></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">
+                        Food Image (Optional)
+                    </label>
+
+                    <input type="file"
+                           name="food_image"
+                           class="form-control"
+                           accept=".png,.jpg,.jpeg,.webp">
+
+                    <small class="text-muted">
+                        PNG, JPG, JPEG and WEBP formats.
+                    </small>
+                </div>
+
+                <button type="submit" class="registration-button">
+                    Post Donation
+                </button>
+
+            </form>
+
+            <p class="registration-back">
+                <a href="{{ url_for('dashboard') }}">
+                    Back to Dashboard
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

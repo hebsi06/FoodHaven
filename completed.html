@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+
+{% block title %}Donation Completed | FoodHaven{% endblock %}
+
+{% block content %}
+
+<section class="completed-section">
+
+    <div class="completed-card">
+
+        <div class="completed-icon">
+            ✓
+        </div>
+
+        <span class="section-label">FOODHAVEN</span>
+
+        <h1>Donation Successfully Completed!</h1>
+
+        <p>
+            Thank you for sharing food and helping reduce food waste.
+            Every meal makes a difference!
+        </p>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="btn-primary-custom">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

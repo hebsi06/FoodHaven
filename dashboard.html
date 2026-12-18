@@ -1,0 +1,278 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | FoodHaven{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="dashboard-heading">
+
+            <div>
+                <span class="section-label">
+                    {{ session.get("user_type") }} DASHBOARD
+                </span>
+
+                <h2>Welcome, {{ session.get("full_name") }}</h2>
+
+                {% if session.get("user_type") == "Donor" %}
+
+                    <p>Manage your food donations.</p>
+
+                {% else %}
+
+                    <p>Find and accept available food donations.</p>
+
+                {% endif %}
+            </div>
+
+            {% if session.get("user_type") == "Donor" %}
+
+                <a href="{{ url_for('add_donation') }}"
+                   class="btn-primary-custom">
+                    + Add Donation
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        {% if not donations %}
+
+            <div class="empty-state">
+
+                <h3>No Donations Available</h3>
+
+                {% if session.get("user_type") == "Donor" %}
+
+                    <p>Start by adding your first food donation.</p>
+
+                    <a href="{{ url_for('add_donation') }}"
+                       class="btn-primary-custom">
+                        Add Food Donation
+                    </a>
+
+                {% else %}
+
+                    <p>
+                        There are currently no available food donations.
+                        Please check again later.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% else %}
+
+            <div class="row g-4">
+
+                {% for d in donations %}
+
+                    <div class="col-lg-6">
+
+                        <div class="donation-card">
+
+                            {% if d.image_filename %}
+
+                                <img
+                                    src="{{ url_for('static', filename='uploads/' ~ d.image_filename) }}"
+                                    class="donation-image"
+                                    alt="{{ d.food_name }}">
+
+                            {% endif %}
+
+                            <div class="donation-card-body">
+
+                                <div class="donation-card-top">
+
+                                    <h3>{{ d.food_name }}</h3>
+
+                                    <span class="status-badge
+                                        {{ d.status|lower|replace(' ', '-') }}">
+
+                                        {{ d.status }}
+
+                                    </span>
+
+                                </div>
+
+
+                                <div class="donation-details">
+
+                                    <p>
+                                        <strong>Quantity:</strong>
+                                        {{ d.quantity }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Category:</strong>
+                                        {{ d.category }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Serves:</strong>
+                                        {{ d.servings }} people
+                                    </p>
+
+                                    <p>
+                                        <strong>Preparation:</strong>
+                                        {{ d.preparation_datetime|replace('T', ' ') }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Pickup Deadline:</strong>
+                                        {{ d.pickup_deadline|replace('T', ' ') }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Pickup Address:</strong>
+                                        {{ d.pickup_address }}
+                                    </p>
+
+
+                                    {% if session.get("user_type") == "Donor"
+                                          and d.receiver_name %}
+
+                                        <p>
+                                            <strong>Accepted By:</strong>
+                                            {{ d.receiver_name }}
+                                        </p>
+
+                                    {% endif %}
+
+
+                                    {% if session.get("user_type") == "Receiver" %}
+
+                                        <p>
+                                            <strong>Donor:</strong>
+                                            {{ d.donor_name }}
+                                        </p>
+
+                                        {% if d.status != "Available" %}
+
+                                            <p>
+                                                <strong>Donor Phone:</strong>
+                                                {{ d.donor_phone }}
+                                            </p>
+
+                                        {% endif %}
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- DONOR ACTIONS -->
+
+                                <div class="donation-actions">
+
+                                    {% if session.get("user_type") == "Donor"
+                                          and d.status == "Accepted" %}
+
+                                        <form method="POST"
+                                              action="{{ url_for('mark_ready', donation_id=d.id) }}">
+
+                                            <button type="submit"
+                                                    class="registration-button">
+
+                                                Mark Ready for Pickup
+
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+
+                                    <!-- RECEIVER ACTIONS -->
+
+                                    {% if session.get("user_type") == "Receiver"
+                                          and d.status == "Available" %}
+
+                                        <form method="POST"
+                                              action="{{ url_for('accept_donation', donation_id=d.id) }}">
+
+                                            <button type="submit"
+                                                    class="registration-button">
+
+                                                Accept Donation
+
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+
+                                    {% if session.get("user_type") == "Receiver"
+                                          and d.status == "Ready for Pickup" %}
+
+                                        <form method="POST"
+                                              action="{{ url_for('confirm_received', donation_id=d.id) }}"
+                                              onsubmit="return confirm('Have you collected this food?');">
+
+                                            <button type="submit"
+                                                    class="registration-button">
+
+                                                Confirm Received
+
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+
+                                    <!-- DONOR CANCEL OPTION -->
+
+                                    {% if session.get("user_type") == "Donor"
+                                          and d.status in ["Available", "Accepted"] %}
+
+                                        <form method="POST"
+                                              action="{{ url_for('cancel_donation', donation_id=d.id) }}"
+                                              onsubmit="return confirm('Are you sure you want to cancel this donation?');">
+
+                                            <button type="submit"
+                                                    class="cancel-button">
+
+                                                Cancel Donation
+
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+
+                                    {% if d.status == "Received" %}
+
+                                        <p class="completed-note">
+                                            Donation successfully completed!
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

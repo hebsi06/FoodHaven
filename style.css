@@ -1,0 +1,935 @@
+
+/* ==================================
+   1. FOODHAVEN COLOR PALETTE
+================================== */
+
+:root {
+    --navy: #243B53;
+    --orange: #E99A42;
+    --cream: #FFF8EF;
+    --white: #FFFFFF;
+    --teal: #54736B;
+    --slate: #687789;
+
+    /* Donation status colors */
+
+    --available: #2563EB;
+    --requested: #B7791F;
+    --accepted: #7C3AED;
+    --preparing: #C05A21;
+    --ready: #0E7490;
+    --transit: #2563A6;
+    --awaiting: #A16207;
+    --completed: #15803D;
+    --cancelled: #B91C1C;
+    --expired: #64748B;
+}
+
+
+/* ==================================
+   2. GENERAL STYLING
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==================================
+   3. NAVIGATION BAR
+================================== */
+
+.navbar {
+    background: var(--navy);
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    color: var(--white) !important;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand span {
+    color: var(--orange);
+}
+
+.nav-link {
+    color: var(--white) !important;
+    font-size: 15px;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--orange) !important;
+}
+
+.nav-login {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.nav-login:hover {
+    background: #D98229;
+    color: var(--white);
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+
+/* ==================================
+   4. HERO SECTION
+================================== */
+
+.hero {
+    background: var(--cream);
+    padding: 100px 0;
+    min-height: 490px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-tag,
+.section-label {
+    display: inline-block;
+    background: #E8F0EB;
+    color: var(--teal);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 56px);
+    font-weight: 750;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--orange);
+}
+
+.hero-content > p {
+    color: var(--slate);
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-primary-custom,
+.btn-outline-custom {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary-custom {
+    background: var(--orange);
+    color: var(--white);
+    border: 2px solid var(--orange);
+}
+
+.btn-primary-custom:hover {
+    background: #D98229;
+    border-color: #D98229;
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.btn-outline-custom {
+    background: transparent;
+    border: 2px solid var(--navy);
+    color: var(--navy);
+}
+
+.btn-outline-custom:hover {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.hero-note {
+    margin-top: 30px;
+    color: var(--teal);
+    font-size: 14px;
+}
+
+
+/* ==================================
+   5. HERO TEXT CARD
+================================== */
+
+.hero-card {
+    background: var(--white);
+    border: 1px solid #E9DFD1;
+    border-radius: 14px;
+    padding: 40px 30px;
+    max-width: 330px;
+    margin: auto;
+    box-shadow: 0 12px 35px rgba(36, 59, 83, 0.07);
+}
+
+.hero-card-label {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hero-card h2 {
+    font-size: 32px;
+    font-weight: 750;
+    margin-top: 20px;
+}
+
+.orange-text {
+    color: var(--orange);
+}
+
+.hero-line {
+    width: 55px;
+    height: 4px;
+    background: var(--orange);
+    margin: 22px 0;
+    border-radius: 5px;
+}
+
+.hero-card p {
+    color: var(--slate);
+    line-height: 1.8;
+}
+
+
+/* ==================================
+   6. COMMON SECTION STYLING
+================================== */
+
+.about-section,
+.roles-section,
+.process-section,
+.stages-section {
+    padding: 85px 0;
+}
+
+section h2 {
+    font-size: 32px;
+    font-weight: 750;
+    margin-top: 20px;
+    line-height: 1.3;
+}
+
+.section-description {
+    color: var(--slate);
+    max-width: 720px;
+    margin: 15px auto 0;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* ==================================
+   7. ABOUT SECTION
+================================== */
+
+.about-section {
+    background: var(--white);
+}
+
+
+/* ==================================
+   8. USER ROLE SECTION
+================================== */
+
+.roles-section {
+    background: var(--cream);
+}
+
+.role-card {
+    background: var(--white);
+    border: 1px solid #E9DFD1;
+    border-radius: 12px;
+    padding: 38px 30px;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(36, 59, 83, 0.08);
+}
+
+.role-number {
+    display: inline-block;
+    color: var(--orange);
+    font-size: 35px;
+    font-weight: 750;
+    margin-bottom: 15px;
+}
+
+.role-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.role-card p {
+    color: var(--slate);
+    line-height: 1.8;
+    min-height: 100px;
+}
+
+.role-link {
+    display: inline-block;
+    color: var(--teal);
+    font-weight: 700;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.role-link:hover {
+    color: var(--orange);
+}
+
+
+/* ==================================
+   9. HOW IT WORKS SECTION
+================================== */
+
+.process-section {
+    background: var(--white);
+}
+
+.process-card {
+    background: var(--cream);
+    border: 1px solid #E9DFD1;
+    border-radius: 10px;
+    padding: 30px 20px;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.process-card:hover {
+    transform: translateY(-4px);
+}
+
+.process-number {
+    display: inline-block;
+    color: var(--orange);
+    font-size: 34px;
+    font-weight: 750;
+    margin-bottom: 18px;
+}
+
+.process-card h4 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.process-card p {
+    color: var(--slate);
+    line-height: 1.7;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+
+/* ==================================
+   10. DONATION STAGES SECTION
+================================== */
+
+.stages-section {
+    background: var(--cream);
+}
+
+.stage-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+
+/* Individual delivery status colors */
+
+
+/* =================================
+   FOODHAVEN DONATION WORKFLOW
+================================= */
+
+:root {
+    --status-available: #2563EB;
+    --status-accepted: #7C3AED;
+    --status-ready: #0F766E;
+    --status-received: #15803D;
+    --status-cancelled: #B91C1C;
+    --status-expired: #64748B;
+}
+
+
+/* FLASH MESSAGES */
+
+.flash-container {
+    padding-top: 14px;
+}
+
+
+/* DASHBOARD */
+
+.dashboard-section {
+    padding: 70px 0 90px;
+    background: #faf9f6;
+    min-height: 65vh;
+}
+
+.dashboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.dashboard-heading h2 {
+    margin: 10px 0;
+    font-weight: 700;
+}
+
+.dashboard-heading p {
+    color: #667085;
+}
+
+
+/* DONATION CARDS */
+
+.donation-card {
+    height: 100%;
+    background: white;
+    border: 1px solid #ece8e1;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(34,35,32,0.05);
+}
+
+.donation-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.donation-card-body {
+    padding: 24px;
+}
+
+.donation-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.donation-card-top h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.donation-details p {
+    margin: 7px 0;
+    color: #555e68;
+    overflow-wrap: anywhere;
+}
+
+.donation-details strong {
+    color: #29313b;
+}
+
+
+/* STATUS BADGES */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 30px;
+    padding: 7px 13px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-badge.available {
+    color: var(--status-available);
+    background: #eff6ff;
+}
+
+.status-badge.accepted {
+    color: var(--status-accepted);
+    background: #f5f0ff;
+}
+
+.status-badge.ready-for-pickup {
+    color: var(--status-ready);
+    background: #e6fffb;
+}
+
+.status-badge.received {
+    color: var(--status-received);
+    background: #ecfdf3;
+}
+
+.status-badge.cancelled {
+    color: var(--status-cancelled);
+    background: #fef2f2;
+}
+
+.status-badge.expired {
+    color: var(--status-expired);
+    background: #f1f5f9;
+}
+
+
+/* DONATION BUTTONS */
+
+.donation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.donation-actions form {
+    margin: 0;
+}
+
+.donation-actions .registration-button {
+    width: auto;
+    padding: 11px 18px;
+}
+
+.cancel-button {
+    border: 1px solid #b91c1c;
+    color: #b91c1c;
+    background: white;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600;
+}
+
+.cancel-button:hover {
+    background: #fff1f1;
+}
+
+.completed-note {
+    color: #15803d;
+    background: #ecfdf3;
+    padding: 10px 13px;
+    border-radius: 8px;
+}
+
+
+/* EMPTY DASHBOARD */
+
+.empty-state {
+    text-align: center;
+    background: white;
+    border: 1px dashed #d8d3ca;
+    border-radius: 16px;
+    padding: 55px 20px;
+}
+
+.empty-state h3 {
+    font-weight: 700;
+}
+
+.empty-state p {
+    color: #667085;
+    margin: 12px 0 22px;
+}
+
+
+/* DONATION COMPLETION */
+
+.completed-section {
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px;
+    background: #faf9f6;
+}
+
+.completed-card {
+    max-width: 650px;
+    width: 100%;
+    text-align: center;
+    background: white;
+    border: 1px solid #e8eee9;
+    border-radius: 20px;
+    padding: 55px 35px;
+    box-shadow: 0 12px 35px rgba(20,60,35,0.07);
+}
+
+.completed-icon {
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+.completed-card h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 750;
+    margin: 14px 0;
+    color: #173b29;
+}
+
+.completed-card p {
+    color: #667085;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .donation-card-top {
+        flex-direction: column;
+    }
+
+    .completed-card {
+        padding: 42px 22px;
+    }
+
+}
+
+
+
+/* ==================================
+   11. CLOSING SECTION
+================================== */
+
+.closing-section {
+    background: var(--navy);
+    color: var(--white);
+    padding: 80px 20px;
+}
+
+.closing-section h2 {
+    margin-bottom: 18px;
+}
+
+.closing-section p {
+    color: #D4DDE6;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+
+/* ==================================
+   12. FOOTER
+================================== */
+
+.footer {
+    background: #1B2F43;
+    color: var(--white);
+    padding: 45px 0 25px;
+    text-align: center;
+}
+
+.footer h4 {
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.footer span {
+    color: var(--orange);
+}
+
+.footer p {
+    color: #D4DDE6;
+    margin-top: 10px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: #D4DDE6;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: var(--orange);
+}
+
+.footer hr {
+    border-color: #64748B;
+}
+
+.footer small {
+    color: #B9C5D0;
+}
+
+
+/* ==================================
+   13. RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 991px) {
+
+    .navbar-nav {
+        padding-top: 15px;
+        align-items: flex-start !important;
+    }
+
+    .nav-link {
+        margin: 5px 0;
+    }
+
+    .nav-login {
+        margin-top: 10px;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .hero-card {
+        margin-top: 45px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    section h2 {
+        font-size: 27px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn-primary-custom,
+    .btn-outline-custom {
+        text-align: center;
+    }
+
+    .about-section,
+    .roles-section,
+    .process-section,
+    .stages-section {
+        padding: 60px 0;
+    }
+
+    .role-card {
+        padding: 30px 22px;
+    }
+
+    .role-card p {
+        min-height: auto;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+
+}
+
+/* ==================================
+   14. REGISTRATION PAGES
+================================== */
+
+.registration-section {
+    background: var(--cream);
+    padding: 75px 20px;
+    min-height: 750px;
+}
+
+.registration-container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.registration-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.registration-heading h2 {
+    font-size: 34px;
+    font-weight: 750;
+    margin-top: 20px;
+}
+
+.registration-heading p {
+    color: var(--slate);
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.registration-card {
+    background: var(--white);
+    border: 1px solid #E9DFD1;
+    border-radius: 14px;
+    padding: 40px;
+    box-shadow: 0 12px 35px rgba(36, 59, 83, 0.07);
+}
+
+.registration-card h3 {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.form-subtitle {
+    color: var(--slate);
+    margin-bottom: 28px;
+}
+
+.registration-card .form-label {
+    color: var(--navy);
+    font-weight: 650;
+    font-size: 14px;
+}
+
+.registration-card .form-control,
+.registration-card .form-select {
+    padding: 12px 14px;
+    border: 1px solid #D8DEE5;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.registration-card .form-control:focus,
+.registration-card .form-select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(233, 154, 66, 0.15);
+}
+
+.registration-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.registration-button:hover {
+    background: #D98229;
+    transform: translateY(-2px);
+}
+
+.registration-back {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--slate);
+    font-size: 14px;
+}
+
+.registration-back a {
+    color: var(--teal);
+    font-weight: 700;
+}
+
+.registration-back a:hover {
+    color: var(--orange);
+}
+
+@media (max-width: 576px) {
+
+    .registration-section {
+        padding: 50px 15px;
+    }
+
+    .registration-card {
+        padding: 25px 20px;
+    }
+
+    .registration-heading h2 {
+        font-size: 27px;
+    }
+
+}

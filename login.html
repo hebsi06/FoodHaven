@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | FoodHaven{% endblock %}
+
+{% block content %}
+
+<section class="registration-section">
+
+    <div class="registration-container">
+
+        <div class="registration-heading">
+            <span class="section-label">WELCOME BACK</span>
+            <h2>Login to FoodHaven</h2>
+            <p>Continue sharing food and making a difference.</p>
+        </div>
+
+        <div class="registration-card">
+
+            <h3>Account Login</h3>
+
+            <p class="form-subtitle">
+                Enter your registered email and password.
+            </p>
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label">Email Address *</label>
+
+                    <input type="email"
+                           name="email"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Password *</label>
+
+                    <input type="password"
+                           name="password"
+                           class="form-control"
+                           required>
+                </div>
+
+                <button type="submit" class="registration-button">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="registration-back">
+                New to FoodHaven?
+                <a href="{{ url_for('home') }}#roles">Register here</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

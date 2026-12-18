@@ -1,0 +1,364 @@
+
+{% extends "base.html" %}
+
+{% block title %}FoodHaven | Good Food Finds a Home{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8 hero-content">
+
+                <span class="hero-tag">
+                    A COMMUNITY FOOD SHARING PLATFORM
+                </span>
+
+                <h1>
+                    Good Food Should
+                    <span>Never Go to Waste.</span>
+                </h1>
+
+                <p>
+                    FoodHaven connects people and organizations
+                    with surplus food to those who need it.
+
+                    Share what you have. Help someone in need.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#roles" class="btn-primary-custom">
+                        Get Started
+                    </a>
+
+                    <a href="#how-it-works" class="btn-outline-custom">
+                        Explore How It Works
+                    </a>
+
+                </div>
+
+                <p class="hero-note">
+                    Every meal shared can make a difference.
+                </p>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="hero-card">
+
+                    <span class="hero-card-label">
+                        OUR PURPOSE
+                    </span>
+
+                    <h2>Share More.</h2>
+
+                    <h2 class="orange-text">
+                        Waste Less.
+                    </h2>
+
+                    <div class="hero-line"></div>
+
+                    <p>
+                        Bringing surplus food and people together
+                        through one simple platform.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section" id="about">
+
+    <div class="container text-center">
+
+        <span class="section-label">
+            ABOUT FOODHAVEN
+        </span>
+
+        <h2>Turning Surplus Food into Shared Meals</h2>
+
+        <p class="section-description">
+
+            Restaurants, hotels, households and event organizers
+            often have food left over.
+
+            Instead of letting good food go to waste, FoodHaven helps connect them with individuals
+            and organizations who need it.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- USER ROLES -->
+
+<section class="roles-section" id="roles">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="section-label">
+                JOIN FOODHAVEN
+            </span>
+
+            <h2>Who Are You?</h2>
+
+            <p class="section-description">
+                Choose how you want to participate in FoodHaven.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4 mt-4">
+
+            <!-- DONOR -->
+
+            <div class="col-md-6">
+
+                <div class="role-card">
+
+                    <span class="role-number">01</span>
+
+                    <h3>Food Donor</h3>
+
+                    <p>
+                        Have surplus food?
+
+                        Restaurants, hotels, households and
+                        event organizers can donate their
+                        extra food to people who need it.
+                    </p>
+
+                    <a href="{{ url_for('donor_register') }}" class="role-link">
+                       Register as Donor →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECEIVER -->
+
+            <div class="col-md-6">
+
+                <div class="role-card">
+
+                    <span class="role-number">02</span>
+
+                    <h3>Food Receiver</h3>
+
+                    <p>
+                        Looking for food assistance?
+
+                        Individuals, NGOs, orphanages,
+                        shelters and other organizations
+                        can find and request food.
+                    </p>
+
+                    <a href="{{ url_for('receiver_register') }}" class="role-link">
+                        Register as Receiver →
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="process-section" id="how-it-works">
+
+    <div class="container text-center">
+
+        <span class="section-label">
+            SIMPLE PROCESS
+        </span>
+
+        <h2>How FoodHaven Works</h2>
+
+        <p class="section-description">
+            From surplus food to successful donation,
+            everything happens through one platform.
+        </p>
+
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-3">
+
+                <div class="process-card">
+
+                    <span class="process-number">01</span>
+
+                    <h4>Post Food</h4>
+
+                    <p>
+                        Donors list their available surplus food
+                        with quantity and location details.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="process-card">
+
+                    <span class="process-number">02</span>
+
+                    <h4>Request Food</h4>
+
+                    <p>
+                        Receivers browse available donations
+                        and request the food they need.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="process-card">
+
+                    <span class="process-number">03</span>
+
+                    <h4>Connect</h4>
+
+                    <p>
+                        Donors and receivers communicate
+                        and coordinate food collection.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="process-card">
+
+                    <span class="process-number">04</span>
+
+                    <h4>Confirm</h4>
+
+                    <p>
+                        Both parties confirm that the
+                        food has been successfully received.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DONATION STAGES -->
+
+<section class="stages-section" id="delivery-stages">
+
+    <div class="container text-center">
+
+        <span class="section-label">
+            TRANSPARENT TRACKING
+        </span>
+
+        <h2>Every Donation Has a Journey</h2>
+
+        <p class="section-description">
+            Different status colors help donors and receivers
+            understand the progress of each donation.
+        </p>
+
+
+        
+<div class="stage-list">
+
+    <span class="status-badge available">
+        Available
+    </span>
+
+    <span class="status-badge accepted">
+        Accepted
+    </span>
+
+    <span class="status-badge ready-for-pickup">
+        Ready for Pickup
+    </span>
+
+    <span class="status-badge received">
+        Received
+    </span>
+
+    <span class="status-badge cancelled">
+        Cancelled
+    </span>
+
+    <span class="status-badge expired">
+        Expired
+    </span>
+
+</div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL SECTION -->
+
+<section class="closing-section">
+
+    <div class="container text-center">
+
+        <h2>Someone's Surplus Can Be Someone's Meal.</h2>
+
+        <p>
+            Be a part of a community that believes
+            good food should be shared.
+        </p>
+
+        <a href="#roles" class="btn-primary-custom">
+            Become a Part of FoodHaven
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

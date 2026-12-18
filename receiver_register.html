@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}Receiver Registration | FoodHaven{% endblock %}
+
+{% block content %}
+
+<section class="registration-section">
+
+    <div class="registration-container">
+
+        <div class="registration-heading">
+            <span class="section-label">JOIN FOODHAVEN</span>
+            <h2>Become a Food Receiver</h2>
+            <p>Connect with food donors and receive available food donations.</p>
+        </div>
+
+        <div class="registration-card">
+
+            <h3>Receiver Details</h3>
+            <p class="form-subtitle">Create your receiver account.</p>
+
+            {% if success %}
+                <div class="alert alert-success">{{ success }}</div>
+            {% endif %}
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('receiver_register') }}">
+
+                <div class="mb-3">
+                    <label class="form-label">Full Name *</label>
+                    <input type="text" name="full_name"
+                           class="form-control" placeholder="Enter your full name"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Organisation Name</label>
+                    <input type="text" name="organisation_name"
+                           class="form-control" placeholder="Enter organisation name (if applicable)">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Organisation Type</label>
+                    <select name="organisation_type" class="form-select">
+                        <option value="">Select organisation type</option>
+                        <option value="NGO">NGO</option>
+                        <option value="Orphanage">Orphanage</option>
+                        <option value="Shelter">Shelter</option>
+                        <option value="Community Organisation">Community Organisation</option>
+                        <option value="Individual">Individual</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email Address *</label>
+                    <input type="email" name="email"
+                           class="form-control" placeholder="Enter your email"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Phone Number *</label>
+                    <input type="tel" name="phone"
+                           class="form-control" placeholder="Enter your phone number"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Address *</label>
+                    <textarea name="address" class="form-control"
+                              rows="3" placeholder="Enter your complete address"
+                              required></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Password *</label>
+                    <input type="password" name="password"
+                           class="form-control" placeholder="Create a password"
+                           minlength="8" required>
+                </div>
+
+                <button type="submit" class="registration-button">
+                    Create Receiver Account
+                </button>
+
+            </form>
+
+            <p class="registration-back">
+                Already registered?
+                <a href="/">Back to Home</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
